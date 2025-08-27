@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <title>Facebook Reactions</title>
+  <style>
+    body { background: #f0f2f5; }
+    .post-card {
+      border-radius: 10px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+      background: #fff;
+      padding: 10px;
+      max-width: 500px;
+      margin: auto;
+    }
+    .post-img { border-radius: 8px; max-height: 250px; object-fit: cover; width: 100%; }
+    .action-buttons {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 5px;
+      position: relative;
+    }
+    .action-buttons button {
+      border: none;
+      background: none;
+      padding: 6px 0;
+      font-weight: 500;
+      color: #555;
+      width: 100%;
+      transition: 0.2s;
+    }
+    .action-buttons button:hover { background: #f0f0f0; border-radius: 6px; }
+    .reaction-box {
+      display: none;
+      position: absolute;
+      bottom: 40px;
+      left: 10px;
+      background: #fff;
+      padding: 6px 8px;
+      border-radius: 25px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      gap: 8px;
+      z-index: 10;
+    }
+    .emoji {
+      font-size: 22px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .emoji:hover { transform: scale(1.3); }
+  </style>
+</head>
+<body>
+  <div class="container mt-3">
+    <div class="post-card">
+      <div class="d-flex align-items-center mb-2">
+        <img src="https://png.pngtree.com/thumb_back/fw800/background/20240801/pngtree-nature-dp-images-image_16122966.jpg" 
+             class="rounded-circle border me-2" width="45" height="45">
+        <div>
+          <strong>RAC Photography</strong><br>
+          <small class="text-muted">22 Aug at 12:45</small>
+        </div>
+      </div>
+
+      <p class="mb-2">HOME 🏡 TOWN ❤️<br>Saith Saltoro Siachen ❤️</p>
+      <img src="https://cdn.pixabay.com/photo/2022/04/15/07/58/sunset-7133867_640.jpg" class="post-img mb-2">
+
+      <div class="d-flex justify-content-between text-muted small">
+        <div><i class="bi bi-hand-thumbs-up-fill text-info me-1"></i><span id="likeCount">0</span></div>
+        <div>0 comments · 0 shares</div>
+      </div>
+
+      <hr>
+      <div class="action-buttons">
+        <button id="likeBtn" class="text-start"><i class="bi bi-hand-thumbs-up me-1"></i><span id="likeText">Like</span></button>
+        <button class="text-center"><i class="bi bi-chat-dots me-1"></i>Comment</button>
+        <button class="text-end"><i class="bi bi-share me-1"></i>Share</button>
+
+        <!-- Reaction Box -->
+        <div id="reactionBox" class="reaction-box">
+          <span class="emoji" data-reaction="Like">👍</span>
+          <span class="emoji" data-reaction="Love">❤️</span>
+          <span class="emoji" data-reaction="Haha">😂</span>
+          <span class="emoji" data-reaction="Wow">😮</span>
+          <span class="emoji" data-reaction="Sad">😢</span>
+          <span class="emoji" data-reaction="Angry">😡</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let likeBtn = document.querySelector("#likeBtn");
+    let reactionBox = document.querySelector("#reactionBox");
+    let likeText = document.querySelector("#likeText");
+    let likeCount = document.querySelector("#likeCount");
+
+    likeBtn.addEventListener("click", () => {
+      reactionBox.style.display =  "flex";
+    });
+
+    document.querySelectorAll(".emoji").forEach((emoji) => {
+      emoji.addEventListener("click", () => {
+        let reaction = emoji.getAttribute("data-reaction");
+        likeText.textContent = reaction; 
+        reactionBox.style.display= "none";
+        likeCount.textContent = parseInt(likeCount.textContent) + 1;
+      });
+    });
+  </script>
+</body>
+</html>
